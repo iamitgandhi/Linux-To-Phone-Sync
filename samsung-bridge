@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+APP_DIR="/home/amit/.gemini/antigravity/scratch/samsung-bridge"
+exec python3 "$APP_DIR/main.py" "$@"

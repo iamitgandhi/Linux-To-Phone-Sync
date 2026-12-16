@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+android_helper/build/
+android_app/build/
+.DS_Store
