@@ -1,6 +1,22 @@
-# Samsung Bridge
+# Linux To Phone Sync (Phone Bridge & Linux Bridge)
 
-A Linux desktop app and CLI for **bidirectional file sharing** and **real-time clipboard sync** between your Linux PC and your rooted Samsung phone (`ssh -p 2222 root@192.168.1.23`).
+A Linux desktop app (**Phone Bridge**) and Android companion app (**Linux Bridge**) for **bidirectional file sharing** and **real-time clipboard sync** between your Linux PC and your rooted Samsung phone (`ssh -p 2222 root@192.168.1.23`).
+
+## Prerequisites
+
+### Samsung Phone (Android)
+- **Rooted Android device** (e.g., KernelSU / Magisk) — required for background `IClipboard` access (`su 2000` / `su <ime_uid>`) and root SSH access.
+- **SSH Server on Port `2222`** (e.g., `vddropbear` / Dropbear Magisk/KernelSU module) with:
+  - Passwordless SSH key authentication configured for `root@<phone-ip>`
+  - `rsync`, `scp`, and `sftp-server` available on the phone
+- **Same Wi-Fi / LAN** as your Linux PC (for SSH and Phone → PC HTTP uploads on port `8765`).
+
+### Linux PC
+- **Python 3** with **PyQt5** (`python3-pyqt5`)
+- **OpenSSH client** (`ssh`, `scp`) and **`rsync`**
+- **Clipboard tools**: `xclip` (used for background clipboard reading on GNOME Wayland/X11) and `wl-clipboard` (`wl-copy` on Wayland)
+- **Optional**: `nautilus-python` & `libnotify-bin` (`notify-send`) for the GNOME Files right-click **Send to Samsung Phone (Bridge)** menu
+- **To rebuild the Android APK / DEX** (precompiled binaries are already included): Java 11+ (`javac`) and Android SDK (`platforms/android-36`, `build-tools/36.0.0`)
 
 ## Features
 
