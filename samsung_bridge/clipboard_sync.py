@@ -37,6 +37,9 @@ class PCClipboardBackend:
                     return res.stdout.decode("utf-8", errors="replace")
             except Exception:
                 pass
+            # Never fall back to wl-paste in polling loops on GNOME Wayland,
+            # because wl-paste creates a transient Wayland window ("Unknown" gear in Dock).
+            return None
         if self.has_wayland:
             try:
                 res = subprocess.run(

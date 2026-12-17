@@ -98,6 +98,17 @@ def main() -> int:
             print(txt)
             return 0
 
+    # Single-instance lock for GUI
+    import fcntl
+    lock_dir = Path.home() / ".cache" / "samsung-bridge"
+    lock_dir.mkdir(parents=True, exist_ok=True)
+    lock_file = open(lock_dir / "app.lock", "w")
+    try:
+        fcntl.flock(lock_file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print("Phone Bridge is already running.", file=sys.stderr)
+        return 0
+
     # Launch GUI
     from samsung_bridge.ui_main import launch_gui
 
